@@ -124,7 +124,7 @@ class SkDngHost : public dng_host {
 public:
     explicit SkDngHost(dng_memory_allocator* allocater) : dng_host(allocater) {}
 
-    void PerformAreaTask(dng_area_task& task, const dng_rect& area) override {
+    void PerformAreaTask(dng_area_task& task, const dng_rect& area, dng_area_task_progress*) override {
         SkTaskGroup taskGroup;
 
         // tileSize is typically 256x256
@@ -134,12 +134,20 @@ public:
         const int numTasks = static_cast<int>(taskAreas.size());
 
         SkMutex mutex;
+<<<<<<< HEAD   (1a0368a6d941ed8bf680b66a25c4576742adf942 Merge "Correct CtsEnforcement::kApiLevel_V to kApiLevel_2024)
         TArray<dng_exception> exceptions;
         task.Start(numTasks, tileSize, &Allocator(), Sniffer());
+||||||| BASE   (0d93472154bc7862c55778fc9054d511df16d33f Merge "Allow any exception to pass SkQP's SkSL error tests" )
+        SkTArray<dng_exception> exceptions;
+        task.Start(numTasks, tileSize, &Allocator(), Sniffer());
+=======
+        SkTArray<dng_exception> exceptions;
+        task.Start(numTasks, area, tileSize, &Allocator(), Sniffer());
+>>>>>>> CHANGE (05b69687336fa6f686fedf915f2ad94ca7319280 Backport DNG SDK 1.7.1 support in SkRawCodec)
         for (int taskIndex = 0; taskIndex < numTasks; ++taskIndex) {
             taskGroup.add([&mutex, &exceptions, &task, this, taskIndex, taskAreas, tileSize] {
                 try {
-                    task.ProcessOnThread(taskIndex, taskAreas[taskIndex], tileSize, this->Sniffer());
+                    task.ProcessOnThread(taskIndex, taskAreas[taskIndex], tileSize, this->Sniffer(), nullptr);
                 } catch (dng_exception& exception) {
                     SkAutoMutexExclusive lock(mutex);
                     exceptions.push_back(exception);
@@ -435,7 +443,13 @@ private:
 class SkDngStream : public dng_stream {
 public:
     // Will NOT take the ownership of the stream.
-    SkDngStream(SkRawStream* stream) : fStream(stream) {}
+    SkDngStream(SkRawStream* stream)
+        // The default constructor sets offsetInOriginalFile to invalid (-1), however
+        // this results in dng_negative hitting a bug path that causes a crash due to
+        // unsigned overflow occuring. This offset doesn't seem to serve any purpose,
+        // so just pretend we're always at the start of the file to avoid the crash
+        : dng_stream((dng_abort_sniffer*) nullptr, dng_stream::kDefaultBufferSize, 0)
+        , fStream(stream) {}
 
     ~SkDngStream() override {}
 
