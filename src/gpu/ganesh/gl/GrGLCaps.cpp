@@ -4082,6 +4082,11 @@ void GrGLCaps::applyDriverCorrectnessWorkarounds(const GrGLContextInfo& ctxInfo,
         fMSAAResolvesAutomatically = false;
     }
 
+    if (ctxInfo.renderer() == GrGLRenderer::kTegra_PreK1 ||
+        ctxInfo.renderer() == GrGLRenderer::kTegra) {
+        fMSAAResolvesAutomatically = false;
+    }
+
 #ifndef SK_BUILD_FOR_IOS
     if (ctxInfo.renderer() == GrGLRenderer::kPowerVR54x   ||
         ctxInfo.renderer() == GrGLRenderer::kPowerVRRogue ||
