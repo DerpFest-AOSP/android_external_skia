@@ -1285,11 +1285,13 @@ VulkanCaps::DepthStencilFormatInfo& VulkanCaps::getDepthStencilFormatInfo(VkForm
     static_assert(std::size(kDepthStencilVkFormats) == VulkanCaps::kNumDepthStencilVkFormats,
                   "Size of VkFormats array must match static value in header");
     for (size_t i = 0; i < std::size(kDepthStencilVkFormats); ++i) {
-        if (kVkFormats[i] == format) {
+        if (kDepthStencilVkFormats[i] == format) {
             return fDepthStencilFormatTable[i];
         }
     }
     static DepthStencilFormatInfo kInvalidFormat;
+    kInvalidFormat = DepthStencilFormatInfo{};
+
     return kInvalidFormat;
 }
 
