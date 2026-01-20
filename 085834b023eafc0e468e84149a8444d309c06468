@@ -33,6 +33,24 @@
       "message": "Can you reupload this change directly to the Skia repo, see https://skia.org/docs/dev/contrib/ for instructions. All changes need to land there first then they get rolled into Android. If you can\u0027t, we\u0027ll just copy your changes into a CL there ourselves.",
       "revId": "085834b023eafc0e468e84149a8444d309c06468",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fc6df2_273ec25d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424137
+      },
+      "writtenOn": "2026-01-20T02:15:19Z",
+      "side": 1,
+      "message": "hi Greg Daniel, please help to copy my changes into Skia repo, and if possible, add me into review cc list, thanks.",
+      "parentUuid": "e6506f95_411d7e5e",
+      "revId": "085834b023eafc0e468e84149a8444d309c06468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
