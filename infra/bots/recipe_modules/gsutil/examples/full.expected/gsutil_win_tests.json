@@ -1,11 +1,11 @@
 [
   {
     "cmd": [
-      "gsutil",
+      "gcloud",
       "--blah",
-      "-m",
+      "storage",
       "cp",
-      "-Z",
+      "--gzip-local-all",
       "/foo/file",
       "gs://bar-bucket/file"
     ],
