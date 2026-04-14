@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // This executable downloads, verifies, and uploads a given file to the Skia infra Bazel mirror.
-// Users should have gsutil installed, on the PATH and authenticated.
+// Users should have gcloud installed, on the PATH and authenticated.
 // There are two modes of use:
 //   - Specify a single file via --url and --sha256.
 //   - Copy a JSON array of objects (or Starlark list of dictionaries) via standard in.
@@ -132,17 +132,17 @@ func processOneDownload(workDir, url, hash, addSuffix string, noSuffix bool) err
 		return skerr.Fmt("Invalid hash of %s. %s != %s", url, actual, hash)
 	}
 	fmt.Printf("Uploading %s to GCS...\n", url)
-	// Write to disk so gsutil can access it
+	// Write to disk so gcloud storage can access it
 	tmpFile := filepath.Join(workDir, hash+suf)
 	if err := os.WriteFile(tmpFile, contents, 0644); err != nil {
 		return skerr.Wrapf(err, "writing %d bytes to %s", len(contents), tmpFile)
 	}
-	// Upload using gsutil (which is assumed to be properly authed)
-	cmd := exec.Command("gsutil",
+	// Upload using gcloud storage (which is assumed to be properly authed)
+	cmd := exec.Command("gcloud",
 		// Add custom metadata so we can figure out what the unrecognizable file name was created
 		// from. Custom metadata values must start with x-goog-meta-
-		"-h", "x-goog-meta-original-url:"+url,
-		"cp", tmpFile, gcsBucketAndPrefix+hash+suf)
+		"storage", "cp", tmpFile, gcsBucketAndPrefix+hash+suf,
+		"--custom-metadata=original-url="+url)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	return skerr.Wrapf(cmd.Run(), "uploading %s to GCS", tmpFile)
@@ -167,12 +167,12 @@ func processOneLocalFile(file, hash string) error {
 		return skerr.Fmt("Invalid hash of %s. %s != %s", file, actual, hash)
 	}
 	fmt.Printf("Uploading %s to GCS...\n", file)
-	// Upload using gsutil (which is assumed to be properly authed)
-	cmd := exec.Command("gsutil",
+	// Upload using gcloud storage (which is assumed to be properly authed)
+	cmd := exec.Command("gcloud",
 		// Add custom metadata so we can figure out what the unrecognizable file name was created
 		// from. Custom metadata values must start with x-goog-meta-
-		"-h", "x-goog-meta-original-file:"+file,
-		"cp", file, gcsBucketAndPrefix+hash+suf)
+		"storage", "cp", file, gcsBucketAndPrefix+hash+suf,
+		"--custom-metadata=original-file="+file)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	return skerr.Wrapf(cmd.Run(), "uploading %s to GCS", file)
