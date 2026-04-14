@@ -45,13 +45,13 @@ with tempfile.NamedTemporaryFile(suffix='primary.zip', delete=False, mode='w') a
     try:
         # Upload our zip file to cloud storage.
         output = subprocess.check_output(
-                ['gsutil', 'cp', pathToZip.name,
+                ['gcloud', 'storage', 'cp', pathToZip.name,
                  'gs://skia-fuzzer/oss-fuzz/sksl_seed_corpus.zip'],
                  stderr=subprocess.STDOUT)
 
         # Make the uploaded file world-readable.
         output = subprocess.check_output(
-                ['gsutil', 'acl', 'ch', '-u', 'AllUsers:R',
+                ['gcloud', 'storage', 'objects', 'update', '--add-acl-grant=entity=allUsers,role=READER',
                  'gs://skia-fuzzer/oss-fuzz/sksl_seed_corpus.zip'],
                 stderr=subprocess.STDOUT)
 
