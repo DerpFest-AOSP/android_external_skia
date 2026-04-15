@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39445036_b3f1b292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2026-04-15T15:00:45Z",
+      "side": 1,
+      "message": "Modifications to `external/skia` must be made directly to Skia\u0027s upstream repository, which will then get copied to Android automatically. Please see https://skia.org/docs/dev/contrib/, and reach out if you have any questions. Thanks!",
+      "revId": "5166cd1d770914f6bdfd3cc9ca4be17aa43f8ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
