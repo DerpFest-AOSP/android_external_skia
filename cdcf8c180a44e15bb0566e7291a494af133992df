@@ -16,6 +16,24 @@
       "message": "you will probably want to get the skia team probper to review + submit to skia\u0027s repo https://skia.org/docs/dev/contrib/",
       "revId": "cdcf8c180a44e15bb0566e7291a494af133992df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82ad6b8_3928bb78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2026-04-28T17:25:11Z",
+      "side": 1,
+      "message": "+1, as noted in https://android-review.git.corp.google.com/c/platform/external/skia/+/4036165/comments/39445036_b3f1b292",
+      "parentUuid": "d9619f9e_10fff060",
+      "revId": "cdcf8c180a44e15bb0566e7291a494af133992df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
