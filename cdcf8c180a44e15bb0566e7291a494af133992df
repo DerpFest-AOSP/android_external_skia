@@ -34,6 +34,23 @@
       "parentUuid": "d9619f9e_10fff060",
       "revId": "cdcf8c180a44e15bb0566e7291a494af133992df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbdfb6a_fe3d7848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4752414
+      },
+      "writtenOn": "2026-05-26T07:12:17Z",
+      "side": 1,
+      "message": "As mentioned in the comments that the change should be done in another repo, closing this CL.",
+      "revId": "cdcf8c180a44e15bb0566e7291a494af133992df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
