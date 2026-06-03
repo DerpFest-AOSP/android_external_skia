@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc0cfa6_9bf68b3f",
+        "filename": "src/gpu/ganesh/GrAHardwareBufferImageGenerator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2026-06-03T01:50:03Z",
+      "side": 1,
+      "message": "this assumes that EGL is being used which isn\u0027t a valid assumption. Need to at least scope this against the backend being OpenGL instead, but I\u0027d expect that GrRecordingContext already knows if it\u0027s protected or not?\n\nRegardless this should be done upstream first, see https://skia.org/docs/dev/contrib/",
+      "fixSuggestions": [
+        {
+          "fixId": "b1f21fc1_ad30ea89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/gpu/ganesh/GrAHardwareBufferImageGenerator.cpp",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "    if (fIsProtectedContent \u0026\u0026 direct-\u003eprotectedContext() \u003d\u003d GrProtected::kNo) {\n        LOGI(\"[GrAHardwareBufferImageGenerator] Protected AHardwareBuffer \"\n             \"requested from non-protected context. Skipping to avoid SMMU fault.\");\n        return {};\n"
+            },
+            {
+              "path": "src/gpu/ganesh/GrAHardwareBufferImageGenerator.cpp",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/gpu/ganesh/GrAHardwareBufferImageGenerator.cpp",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "                                                                   desc.fProtected \u003d\u003d GrProtected::kYes,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73e35edf087c3262bdcc9d5bdaa8af2e04ae82f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
