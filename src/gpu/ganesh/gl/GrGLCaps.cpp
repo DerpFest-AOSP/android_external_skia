@@ -881,6 +881,16 @@ void GrGLCaps::init(const GrContextOptions& contextOptions,
     }
 #endif
 
+    // https://skbug.com/503013389
+    SkDebugf("GrGLCaps: NVpatch REACHED driver=%d kNVIDIA=%d before=%d\n",
+             (int)ctxInfo.driver(), (int)GrGLDriver::kNVIDIA,
+             (int)fMSAAResolvesAutomatically);
+    if (ctxInfo.driver() == GrGLDriver::kNVIDIA) {
+        fMSAAResolvesAutomatically = false;
+        SkDebugf("GrGLCaps: NVpatch APPLIED after=%d\n",
+                 (int)fMSAAResolvesAutomatically);
+    }
+
     FormatWorkarounds formatWorkarounds;
 
     if (!contextOptions.fDisableDriverCorrectnessWorkarounds) {
