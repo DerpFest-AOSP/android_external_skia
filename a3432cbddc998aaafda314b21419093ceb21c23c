@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4621121_62c6c5a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134843
+      },
+      "writtenOn": "2026-09-08T13:18:18Z",
+      "side": 1,
+      "message": "All changes must be uploaded through the Skia repo and not Android. Please follow the instructions at skia.org on how to get the repo and upload changes.\n\n+michaelludwig",
+      "revId": "a3432cbddc998aaafda314b21419093ceb21c23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
