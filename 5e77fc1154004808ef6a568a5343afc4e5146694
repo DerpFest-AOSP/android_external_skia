@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bf0f90_c64111ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470474
+      },
+      "writtenOn": "2026-09-21T14:30:58Z",
+      "side": 1,
+      "message": "aosp is read-only, please contribute this to skia directly https://skia.org/docs/dev/contrib/",
+      "revId": "5e77fc1154004808ef6a568a5343afc4e5146694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "116268b2_92b06efb",
